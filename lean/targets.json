@@ -24,6 +24,30 @@
           "value": "该计数即 OEIS A240513,其中五阶递推和有理生成函数此前只是经验公式。本文将其证明为定理。\n\n证明在相邻两行的十六个有序对上建立转移算子,使得给定行数时的计数是如下向量的线性泛函:从初始向量出发,把转移算子作用行数减二次所得的向量。一个关于下标零到五的六个向量的有限恒等式,即第五个向量等于第四个的两倍加第三个、减第二个、减第一个的两倍、再加第零个,给出递推,进而得到生成函数。六行的情形单独验证。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence starts at $n=6$ (uses $a_1$, not $a_0$); $n=6$ is included and is checked separately in the proof. $a_0$ is set to 0 in $F$ (not the empty-rectangle count 1).",
+        "correspondence": {
+          "conclusion": "(i) $a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$ for all $n\\ge6$; (ii) $F(x)=x(2-x)(1-x^2-2x^3)/((1-x)Q(x))$ in $\\mathbb Z[[x]]$, equivalently $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$ since $(1-x)Q(x)$ has constant term 1; (iii) $a_1,\\dots,a_6=2,3,6,10,21,42$.",
+          "correspondence": "`arrCount n 2` counts maps `Fin n × Fin 2 → Bool` with cell (0,0) = false and `eqNbrs A p ≠ 2` for every cell. `gridAdj` is in-rectangle orthogonal adjacency with no wrap and no self-adjacency, so this is exactly the source definition of a_n (\"each cell has a number of equal-valued orthogonal neighbors different from two\", A(1,1)=0). The recurrence is cast to ℤ, and the ℕ index subtractions are exact for n ≥ 6. The generating function is stated in the multiplied form (1-X)(1-X-2X^2-X^3+X^4)·mk(a, a_0=0) = X(2-X)(1-X^2-2X^3) in ℤ⟦X⟧. Because (1-x)Q(x) has constant term 1 and is a unit, this is equivalent to the source's quotient form, and the series encodes the source's a_0=0 convention explicitly. The initial values 2,3,6,10,21,42 are included verbatim, so all three parts of Theorem 1 are captured with nothing weakened.",
+          "definitions": "For $n\\geq1$, $a_n$ is the number of maps $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ with $A(1,1)=0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle; no wrapping, no diagonals) different from two. $a_0=0$ is a series convention. $Q(x)=1-x-2x^2-x^3+x^4$, $F(x)=\\sum_{n\\ge1}a_nx^n$.",
+          "hypotheses": "None beyond $n\\geq 6$ for the recurrence.",
+          "reviewer": "site-review-IzKbH1WZheQvWROZ2Z5GttyzwUwNnX4mj3aV4JvGBIk",
+          "scope": "Original curated target direct-a014931711c80710e461b5db / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $a_n$ be the number of maps $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ with $A(1,1)=0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle, no wrapping, no diagonals) different from two. Let $Q(x)=1-x-2x^2-x^3+x^4$ and $F(x)=\\sum_{n\\ge1}a_nx^n$ (with $a_0$ taken as $0$). Then (i) $a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$ for all $n\\ge6$; (ii) $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$ in $\\mathbb Z[[x]]$, i.e. $F(x)=\\dfrac{x(2-x)(1-x^2-2x^3)}{(1-x)Q(x)}$; (iii) $a_1,\\dots,a_6=2,3,6,10,21,42$."
+        },
+        "dependencies": "Transfer operator $T$ on the sixteen ordered row pairs, the bridge $a_{k+2}=L(v_k)$, and the finite vector certificate $v_5=2v_4+v_3-v_2-2v_1+v_0$.",
+        "domains": "$n\\in\\mathbb N$; $a_n\\in\\mathbb N$; the recurrence is read in $\\mathbb Z$; $F\\in\\mathbb Z[[x]]$.",
+        "evidence": {
+          "audit_sha256": "7156e4a52f47e127c11b66019832096115899fa24e687ff8fdce077fb427d98c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45656b32080f14569845209205232b1c93e7df6fba346bc7841e33c6a834e2bc"
+        },
+        "nonvacuity": "The recurrence quantifies over all $n\\ge6$ and the source lists explicit values $a_1..a_6=2,3,6,10,21,42$ and the coefficients $0,2,-1,-2,-3,2$ of $(1-x)Q(x)F(x)$; nothing is vacuous.",
+        "preparer": "site-publication-46d4b7721cb675a72b209a4e0729737a25449356",
+        "reviewer": "site-review-IzKbH1WZheQvWROZ2Z5GttyzwUwNnX4mj3aV4JvGBIk",
+        "source_sha256": "a6d76aa56b17ff2ad97af189461212165f85fda56760e3441f1eaf1df93c957f",
+        "target_digest": "751e53a75adc47db74c80c13bfa0b95d23cbbbb88872a52665ad65ef03ee652e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "46d4b7721cb675a72b209a4e0729737a25449356",
         "sha256": "a6d76aa56b17ff2ad97af189461212165f85fda56760e3441f1eaf1df93c957f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "751e53a75adc47db74c80c13bfa0b95d23cbbbb88872a52665ad65ef03ee652e"
     }
   }
