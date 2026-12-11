@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-041328-F8C9-OrderFiveRecurrenceAndGeneratingFunctionForTheBinaryLadderCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n$ be the number of maps $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ with $A(1,1)=0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle, no wrapping, no diagonals) different from two. Let $Q(x)=1-x-2x^2-x^3+x^4$ and $F(x)=\\sum_{n\\ge1}a_nx^n$ (with $a_0$ taken as $0$). Then (i) $a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$ for all $n\\ge6$; (ii) $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$ in $\\mathbb Z[[x]]$, i.e. $F(x)=\\dfrac{x(2-x)(1-x^2-2x^3)}{(1-x)Q(x)}$; (iii) $a_1,\\dots,a_6=2,3,6,10,21,42$.",
+          "title": "Order-five recurrence and generating function for the binary ladder count",
+          "value": "The count appears as OEIS A240513, where an order-five recurrence and a rational generating function were recorded only as empirical formulas. The note turns them into theorems.\n\nThe proof sets up a transfer operator on the sixteen ordered pairs of consecutive rows, so that the count for a given number of rows is a linear functional of the vector obtained from an initial vector by applying the transfer operator a number of times equal to the number of rows minus two. A finite identity among six vectors indexed zero to five, stating that the fifth equals twice the fourth plus the third minus the second minus twice the first plus the zeroth, then yields the recurrence, and the generating function follows. The case of six rows is checked separately."
+        },
+        "zh": {
+          "statement": "设 $a_n$ 为满足 $A(1,1)=0$ 的映射 $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ 的个数,要求每个格子的(矩形内、不环绕、不含对角)正交相邻且取值相同的格子数不等于 2。令 $Q(x)=1-x-2x^2-x^3+x^4$,$F(x)=\\sum_{n\\ge1}a_nx^n$(取 $a_0=0$)。则 (i) 对所有 $n\\ge6$,$a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$;(ii) 在 $\\mathbb Z[[x]]$ 中 $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$,即 $F(x)=\\dfrac{x(2-x)(1-x^2-2x^3)}{(1-x)Q(x)}$;(iii) $a_1,\\dots,a_6=2,3,6,10,21,42$。",
+          "title": "二列二进制阵列计数的五阶递推与生成函数",
+          "value": "该计数即 OEIS A240513,其中五阶递推和有理生成函数此前只是经验公式。本文将其证明为定理。\n\n证明在相邻两行的十六个有序对上建立转移算子,使得给定行数时的计数是如下向量的线性泛函:从初始向量出发,把转移算子作用行数减二次所得的向量。一个关于下标零到五的六个向量的有限恒等式,即第五个向量等于第四个的两倍加第三个、减第二个、减第一个的两倍、再加第零个,给出递推,进而得到生成函数。六行的情形单独验证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 41–44, 55–63",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The sequence was introduced by R. H. Hardin (2014); the recurrence is Hardin's empirical formula and the generating function is attributed to Colin Barker (2018).",
+        "revision": "46d4b7721cb675a72b209a4e0729737a25449356",
+        "sha256": "a6d76aa56b17ff2ad97af189461212165f85fda56760e3441f1eaf1df93c957f"
+      },
+      "state": "preparing",
+      "target_digest": "751e53a75adc47db74c80c13bfa0b95d23cbbbb88872a52665ad65ef03ee652e"
+    }
+  }
 }
