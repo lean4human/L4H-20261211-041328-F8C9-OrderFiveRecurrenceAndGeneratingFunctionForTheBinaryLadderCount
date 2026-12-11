@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_n$ be the number of maps $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ with $A(1,1)=0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle, no wrapping, no diagonals) different from two. Let $Q(x)=1-x-2x^2-x^3+x^4$ and $F(x)=\\sum_{n\\ge1}a_nx^n$ (with $a_0$ taken as $0$). Then (i) $a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$ for all $n\\ge6$; (ii) $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$ in $\\mathbb Z[[x]]$, i.e. $F(x)=\\dfrac{x(2-x)(1-x^2-2x^3)}{(1-x)Q(x)}$; (iii) $a_1,\\dots,a_6=2,3,6,10,21,42$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Section 1 (note.tex): orthogonal adjacency inside an n × k rectangle\n-- (no wrapping, no diagonal adjacency). Cells are pairs (row, column).\ndef gridAdj {n k : ℕ} (p q : Fin n × Fin k) : Bool :=\n  decide ((p.1.val = q.1.val ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)) ∨\n          (p.2.val = q.2.val ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val)))\n\n-- Number of orthogonal neighbors of cell p having the same value as p.\ndef eqNbrs {n k : ℕ} (A : Fin n × Fin k → Bool) (p : Fin n × Fin k) : ℕ :=\n  (Finset.univ.filter (fun q => gridAdj p q = true ∧ A q = A p)).card\n\n-- T(n,k) (A240519, Section 1 / Corollary 3): number of binary n × k arrays with the\n-- first cell A(1,1) equal to zero (`false`) in which every cell has a number of\n-- equal-valued orthogonal neighbors different from two.\ndef arrCount (n k : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin k → Bool =>\n    (∀ p : Fin n × Fin k, p.1.val = 0 → p.2.val = 0 → A p = false) ∧\n    (∀ p : Fin n × Fin k, eqNbrs A p ≠ 2))).card\n\n-- a_n (A240513): the two-column count, a_n = T(n,2), used for n ≥ 1.\ndef ladder (n : ℕ) : ℕ := arrCount n 2\n\n-- Theorem 1: recurrence for n ≥ 6, the generating function identity (in the\n-- equivalent polynomial-multiplied form, the denominator having degree-zero\n-- coefficient 1), with the convention a_0 = 0, and the initial values.\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 6 ≤ n →\n      (ladder n : ℤ) = 2 * ladder (n - 1) + ladder (n - 2) - ladder (n - 3)\n        - 2 * ladder (n - 4) + ladder (n - 5)) ∧\n  ((1 - PowerSeries.X) * (1 - PowerSeries.X - 2 * PowerSeries.X ^ 2 - PowerSeries.X ^ 3\n        + PowerSeries.X ^ 4) *\n      PowerSeries.mk (fun n : ℕ => if n = 0 then (0 : ℤ) else (ladder n : ℤ)) =\n    PowerSeries.X * (2 - PowerSeries.X) * (1 - PowerSeries.X ^ 2 - 2 * PowerSeries.X ^ 3)) ∧\n  (ladder 1 = 2 ∧ ladder 2 = 3 ∧ ladder 3 = 6 ∧ ladder 4 = 10 ∧ ladder 5 = 21 ∧\n    ladder 6 = 42)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-46d4b7721cb675a72b209a4e0729737a25449356",
+  "reading": {
+    "en": {
+      "contribution": "The proof sets up a transfer operator on the sixteen ordered pairs of consecutive rows, so that the count for a given number of rows is a linear functional of the vector obtained from an initial vector by applying the transfer operator a number of times equal to the number of rows minus two. A finite identity among six vectors indexed zero to five, stating that the fifth equals twice the fourth plus the third minus the second minus twice the first plus the zeroth, then yields the recurrence, and the generating function follows. The case of six rows is checked separately.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The sequence was introduced by R. H. Hardin (2014); the recurrence is Hardin's empirical formula and the generating function is attributed to Colin Barker (2018).",
+      "motivation": "The count appears as OEIS A240513, where an order-five recurrence and a rational generating function were recorded only as empirical formulas. The note turns them into theorems.",
+      "statement": "Let $a_n$ be the number of maps $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ with $A(1,1)=0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle, no wrapping, no diagonals) different from two. Let $Q(x)=1-x-2x^2-x^3+x^4$ and $F(x)=\\sum_{n\\ge1}a_nx^n$ (with $a_0$ taken as $0$). Then (i) $a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$ for all $n\\ge6$; (ii) $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$ in $\\mathbb Z[[x]]$, i.e. $F(x)=\\dfrac{x(2-x)(1-x^2-2x^3)}{(1-x)Q(x)}$; (iii) $a_1,\\dots,a_6=2,3,6,10,21,42$.",
+      "title": "Order-five recurrence and generating function for the binary ladder count"
+    },
+    "zh": {
+      "contribution": "证明在相邻两行的十六个有序对上建立转移算子,使得给定行数时的计数是如下向量的线性泛函:从初始向量出发,把转移算子作用行数减二次所得的向量。一个关于下标零到五的六个向量的有限恒等式,即第五个向量等于第四个的两倍加第三个、减第二个、减第一个的两倍、再加第零个,给出递推,进而得到生成函数。六行的情形单独验证。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。该序列由 R. H. Hardin(2014)引入;递推是 Hardin 的经验公式,生成函数归于 Colin Barker(2018)。",
+      "motivation": "该计数即 OEIS A240513,其中五阶递推和有理生成函数此前只是经验公式。本文将其证明为定理。",
+      "statement": "设 $a_n$ 为满足 $A(1,1)=0$ 的映射 $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ 的个数,要求每个格子的(矩形内、不环绕、不含对角)正交相邻且取值相同的格子数不等于 2。令 $Q(x)=1-x-2x^2-x^3+x^4$,$F(x)=\\sum_{n\\ge1}a_nx^n$(取 $a_0=0$)。则 (i) 对所有 $n\\ge6$,$a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$;(ii) 在 $\\mathbb Z[[x]]$ 中 $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$,即 $F(x)=\\dfrac{x(2-x)(1-x^2-2x^3)}{(1-x)Q(x)}$;(iii) $a_1,\\dots,a_6=2,3,6,10,21,42$。",
+      "title": "二列二进制阵列计数的五阶递推与生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-041328-F8C9-OrderFiveRecurrenceAndGeneratingFunctionForTheBinaryLadderCount",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at $n=6$ (uses $a_1$, not $a_0$); $n=6$ is included and is checked separately in the proof. $a_0$ is set to 0 in $F$ (not the empty-rectangle count 1).",
+    "correspondence": {
+      "conclusion": "(i) $a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$ for all $n\\ge6$; (ii) $F(x)=x(2-x)(1-x^2-2x^3)/((1-x)Q(x))$ in $\\mathbb Z[[x]]$, equivalently $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$ since $(1-x)Q(x)$ has constant term 1; (iii) $a_1,\\dots,a_6=2,3,6,10,21,42$.",
+      "correspondence": "`arrCount n 2` counts maps `Fin n × Fin 2 → Bool` with cell (0,0) = false and `eqNbrs A p ≠ 2` for every cell. `gridAdj` is in-rectangle orthogonal adjacency with no wrap and no self-adjacency, so this is exactly the source definition of a_n (\"each cell has a number of equal-valued orthogonal neighbors different from two\", A(1,1)=0). The recurrence is cast to ℤ, and the ℕ index subtractions are exact for n ≥ 6. The generating function is stated in the multiplied form (1-X)(1-X-2X^2-X^3+X^4)·mk(a, a_0=0) = X(2-X)(1-X^2-2X^3) in ℤ⟦X⟧. Because (1-x)Q(x) has constant term 1 and is a unit, this is equivalent to the source's quotient form, and the series encodes the source's a_0=0 convention explicitly. The initial values 2,3,6,10,21,42 are included verbatim, so all three parts of Theorem 1 are captured with nothing weakened.",
+      "definitions": "For $n\\geq1$, $a_n$ is the number of maps $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ with $A(1,1)=0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle; no wrapping, no diagonals) different from two. $a_0=0$ is a series convention. $Q(x)=1-x-2x^2-x^3+x^4$, $F(x)=\\sum_{n\\ge1}a_nx^n$.",
+      "hypotheses": "None beyond $n\\geq 6$ for the recurrence.",
+      "reviewer": "site-review-IzKbH1WZheQvWROZ2Z5GttyzwUwNnX4mj3aV4JvGBIk",
+      "scope": "Original curated target direct-a014931711c80710e461b5db / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $a_n$ be the number of maps $A:\\{1,\\dots,n\\}\\times\\{1,2\\}\\to\\{0,1\\}$ with $A(1,1)=0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle, no wrapping, no diagonals) different from two. Let $Q(x)=1-x-2x^2-x^3+x^4$ and $F(x)=\\sum_{n\\ge1}a_nx^n$ (with $a_0$ taken as $0$). Then (i) $a_n=2a_{n-1}+a_{n-2}-a_{n-3}-2a_{n-4}+a_{n-5}$ for all $n\\ge6$; (ii) $(1-x)Q(x)F(x)=x(2-x)(1-x^2-2x^3)$ in $\\mathbb Z[[x]]$, i.e. $F(x)=\\dfrac{x(2-x)(1-x^2-2x^3)}{(1-x)Q(x)}$; (iii) $a_1,\\dots,a_6=2,3,6,10,21,42$."
+    },
+    "dependencies": "Transfer operator $T$ on the sixteen ordered row pairs, the bridge $a_{k+2}=L(v_k)$, and the finite vector certificate $v_5=2v_4+v_3-v_2-2v_1+v_0$.",
+    "domains": "$n\\in\\mathbb N$; $a_n\\in\\mathbb N$; the recurrence is read in $\\mathbb Z$; $F\\in\\mathbb Z[[x]]$.",
+    "nonvacuity": "The recurrence quantifies over all $n\\ge6$ and the source lists explicit values $a_1..a_6=2,3,6,10,21,42$ and the coefficients $0,2,-1,-2,-3,2$ of $(1-x)Q(x)F(x)$; nothing is vacuous.",
+    "preparer": "site-publication-46d4b7721cb675a72b209a4e0729737a25449356",
+    "reviewer": "site-review-IzKbH1WZheQvWROZ2Z5GttyzwUwNnX4mj3aV4JvGBIk",
+    "source_sha256": "a6d76aa56b17ff2ad97af189461212165f85fda56760e3441f1eaf1df93c957f",
+    "target_digest": "751e53a75adc47db74c80c13bfa0b95d23cbbbb88872a52665ad65ef03ee652e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 41–44, 55–63",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The sequence was introduced by R. H. Hardin (2014); the recurrence is Hardin's empirical formula and the generating function is attributed to Colin Barker (2018).",
+    "revision": "46d4b7721cb675a72b209a4e0729737a25449356",
+    "sha256": "a6d76aa56b17ff2ad97af189461212165f85fda56760e3441f1eaf1df93c957f"
+  },
+  "source_digest": "a6d76aa56b17ff2ad97af189461212165f85fda56760e3441f1eaf1df93c957f",
+  "sources": {
+    "README.md": {
+      "sha256": "a6d76aa56b17ff2ad97af189461212165f85fda56760e3441f1eaf1df93c957f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Section 1 (note.tex): orthogonal adjacency inside an n × k rectangle\n-- (no wrapping, no diagonal adjacency). Cells are pairs (row, column).\ndef gridAdj {n k : ℕ} (p q : Fin n × Fin k) : Bool :=\n  decide ((p.1.val = q.1.val ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)) ∨\n          (p.2.val = q.2.val ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val)))\n\n-- Number of orthogonal neighbors of cell p having the same value as p.\ndef eqNbrs {n k : ℕ} (A : Fin n × Fin k → Bool) (p : Fin n × Fin k) : ℕ :=\n  (Finset.univ.filter (fun q => gridAdj p q = true ∧ A q = A p)).card\n\n-- T(n,k) (A240519, Section 1 / Corollary 3): number of binary n × k arrays with the\n-- first cell A(1,1) equal to zero (`false`) in which every cell has a number of\n-- equal-valued orthogonal neighbors different from two.\ndef arrCount (n k : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin k → Bool =>\n    (∀ p : Fin n × Fin k, p.1.val = 0 → p.2.val = 0 → A p = false) ∧\n    (∀ p : Fin n × Fin k, eqNbrs A p ≠ 2))).card\n\n-- a_n (A240513): the two-column count, a_n = T(n,2), used for n ≥ 1.\ndef ladder (n : ℕ) : ℕ := arrCount n 2\n\n-- Theorem 1: recurrence for n ≥ 6, the generating function identity (in the\n-- equivalent polynomial-multiplied form, the denominator having degree-zero\n-- coefficient 1), with the convention a_0 = 0, and the initial values.\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 6 ≤ n →\n      (ladder n : ℤ) = 2 * ladder (n - 1) + ladder (n - 2) - ladder (n - 3)\n        - 2 * ladder (n - 4) + ladder (n - 5)) ∧\n  ((1 - PowerSeries.X) * (1 - PowerSeries.X - 2 * PowerSeries.X ^ 2 - PowerSeries.X ^ 3\n        + PowerSeries.X ^ 4) *\n      PowerSeries.mk (fun n : ℕ => if n = 0 then (0 : ℤ) else (ladder n : ℤ)) =\n    PowerSeries.X * (2 - PowerSeries.X) * (1 - PowerSeries.X ^ 2 - 2 * PowerSeries.X ^ 3)) ∧\n  (ladder 1 = 2 ∧ ladder 2 = 3 ∧ ladder 3 = 6 ∧ ladder 4 = 10 ∧ ladder 5 = 21 ∧\n    ladder 6 = 42)\n",
+    "state": "preparing",
+    "target_digest": "751e53a75adc47db74c80c13bfa0b95d23cbbbb88872a52665ad65ef03ee652e"
+  },
+  "target_id": "proposition"
+}
